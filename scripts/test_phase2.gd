@@ -281,6 +281,22 @@ func _run() -> void:
 		check("save: ritual step persisted", int((sd.get("ritual", {}) as Dictionary).get("chat_step", 0)) == 4, "")
 		check("save: checks persisted", bool((sd.get("ship", {}) as Dictionary).get("checks_pass", false)), "")
 		check("save: live verified persisted", bool((sd.get("ship", {}) as Dictionary).get("live_verified", false)), "")
+	# 15. ShipIt window (Muse-built, Dec 27 2026): JAWMA in the text
+	# window from the beginning, pay overlay is a window you can step
+	# around to ShipIt, then the promoter door.
+	w.shipit_window.open_window()
+	check("shipit: window opens", w.shipit_window.panel.visible, "")
+	check("shipit: JAWMA portrait in window", w.shipit_window.portrait.texture != null, "")
+	w.shipit_window.show_phase(1)
+	check("shipit: pay window shows $49/$199", w.shipit_window.body_label.text.find("$49") > -1 and w.shipit_window.body_label.text.find("$199") > -1, w.shipit_window.body_label.text)
+	check("shipit: pay window says no subscription", w.shipit_window.body_label.text.find("No subscription") > -1, "")
+	w.shipit_window.step_around()
+	check("shipit: step around lands in ShipIt phase", w.shipit_window.phase == 2 and w.shipit_window.stepped_around, str(w.shipit_window.phase))
+	check("shipit: checklist shows checks passed", w.shipit_window.body_label.text.find("[x] checks passed") > -1, w.shipit_window.body_label.text)
+	w.shipit_window.show_phase(3)
+	check("shipit: promote phase shows 30% door", w.shipit_window.body_label.text.find("30%") > -1, w.shipit_window.body_label.text)
+	w.shipit_window.close_window()
+	check("shipit: window closes", not w.shipit_window.panel.visible, "")
 	print("----")
 	print("PASSED: " + str(passed) + "  FAILED: " + str(failed))
 	if failed > 0:

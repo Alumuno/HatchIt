@@ -67,6 +67,10 @@ func build(layer: CanvasLayer, w: Node) -> void:
 	refresh()
 
 func _portrait_tex() -> Texture2D:
+	# JAWMA in the text window from the beginning (Jax, Dec 27 2026);
+	# after the hatch the hatched guide takes the window. One face only.
+	if world.stage < 4:
+		return load("res://assets/jawma-guide-still.png") as Texture2D
 	var d: Dictionary = world.LINES[world.line]
 	return load(String(d["tex"])) as Texture2D
 
@@ -83,8 +87,8 @@ func refresh() -> void:
 		portrait.texture = tex
 	if st < 4:
 		# The egg is still the one talking — the chibi isn't out yet.
-		portrait.modulate = Color(0.55, 0.55, 0.6)
-		name_label.text = "🥚 The Egg — listening"
+		portrait.modulate = Color(1, 1, 1)
+		name_label.text = "🐉 JAWMA — the egg is listening"
 		match st:
 			0:
 				if demo:

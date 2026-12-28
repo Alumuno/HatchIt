@@ -21,6 +21,7 @@ const PromoteScript := preload("res://scripts/promote.gd")
 const ShipScript := preload("res://scripts/ship.gd")
 const SkillsScript := preload("res://scripts/skills.gd")
 const LinksScript := preload("res://scripts/links.gd")
+const ShipItWindowScript := preload("res://scripts/shipit_window.gd") # Muse-built, Dec 27 2026
 
 const TASKS := [
 	"0-0 Idea said out loud",
@@ -70,6 +71,7 @@ var promote: Node
 var ship: Node
 var skills: Node
 var links: Node
+var shipit_window: Node
 
 var layer: CanvasLayer
 var stage_label: Label
@@ -254,10 +256,18 @@ func _build_ui() -> void:
 	bp_btn.custom_minimum_size = Vector2(140, 40)
 	bp_btn.pressed.connect(_on_draft_blueprint)
 	row.add_child(bp_btn)
+	var shipit_btn := Button.new()
+	shipit_btn.text = "ShipIt window"
+	shipit_btn.custom_minimum_size = Vector2(140, 40)
+	shipit_btn.pressed.connect(func() -> void: shipit_window.open_window())
+	row.add_child(shipit_btn)
 	_build_command_center()
 	guide = GuideScript.new()
 	add_child(guide)
 	guide.build(layer, self)
+	shipit_window = ShipItWindowScript.new()
+	add_child(shipit_window)
+	shipit_window.build(layer, self)
 
 
 func _build_command_center() -> void:
@@ -502,6 +512,8 @@ func refresh() -> void:
 		ship.refresh()
 	if links != null:
 		links.refresh()
+	if shipit_window != null:
+		shipit_window.refresh()
 	save_game()
 
 func save_game() -> void:
@@ -518,6 +530,7 @@ func save_game() -> void:
 		"promote": promote.get_save_data() if promote != null else {},
 		"ship": ship.get_save_data() if ship != null else {},
 		"links": links.get_save_data() if links != null else {},
+		"shipit_window": shipit_window.get_save_data() if shipit_window != null else {},
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -568,6 +581,8 @@ func _load_save() -> void:
 		ship.load_save_data(d.get("ship", {}) as Dictionary)
 	if links != null:
 		links.load_save_data(d.get("links", {}) as Dictionary)
+	if shipit_window != null:
+		shipit_window.load_save_data(d.get("shipit_window", {}) as Dictionary)
 
 func _process(delta: float) -> void:
 	clock += delta
