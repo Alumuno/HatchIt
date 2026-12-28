@@ -3,8 +3,8 @@ extends Node
 ## Export the file, upload it as hatchit.html, verify it live, post the proof.
 ## The checks are the ones Jax picked: blueprint exists, app named, SIGNAL-fed
 ## work, self-test 7/7, links point to alumuno.com/hatchit.html, mint labelled
-## preview. Stripe TEST is a [LANE], never a pass. Paid launch stays locked
-## until live Stripe. Live verify is HARD after upload: 8 seconds or it fails
+## preview. Checkout is live: Builder $49 once, Incubator Founder's Seat
+## $199 once, at alumuno.com/hatchit.html#builder. Live verify is HARD after upload: 8 seconds or it fails
 ## and clears any stale verified flag.
 
 const Coherent := preload("res://scripts/coherent.gd")
@@ -31,7 +31,7 @@ func build(parent: Control, w: Node) -> Control:
 	root = Coherent.scroll_wrap(vb)
 	parent.add_child(root)
 	vb.add_child(Coherent.H("FINAL PUSH — export, upload, verify, prove"))
-	vb.add_child(Coherent.MUT("Export the file, upload it as hatchit.html, verify it live, post the proof. Paid launch is locked: Stripe is TEST, not launch-ready for real money."))
+	vb.add_child(Coherent.MUT("Export the file, upload it as hatchit.html, verify it live, post the proof. Builder is $49 once and Incubator Founder's Seat is $199 once at alumuno.com/hatchit.html#builder — checkout live, no subscription ever."))
 	vb.add_child(Coherent.H("The checks — what I run before I say it is done", 15))
 	var run_btn := Coherent.B("Run the checks")
 	run_btn.pressed.connect(run_checks)
@@ -47,7 +47,7 @@ func build(parent: Control, w: Node) -> Control:
 	live_out = Coherent.OUT()
 	vb.add_child(live_out)
 	vb.add_child(Coherent.H("Builder gate — export is Builder, $49 one-time", 15))
-	vb.add_child(Coherent.MUT("Free $0 hatches the egg and walks the build. Exporting the app file and the real mint are Builder, $49 one-time. Claim Builder at jax@alumuno.com, then enter the code you're sent. Live Stripe will unlock Builder automatically when it lands."))
+	vb.add_child(Coherent.MUT("Free $0 hatches the egg and walks the build. Exporting the app file is Builder, $49 one-time; the mint is a preview, not on-chain yet. Checkout is live at alumuno.com/hatchit.html#builder — after payment your Builder code is sent to you, then enter it here. Incubator Founder's Seat is $199 once, checkout live."))
 	vb.add_child(Coherent.L(Coherent.STRIPE_LANE, 13, Color(0.85, 0.75, 0.35)))
 	var crow := HBoxContainer.new()
 	crow.add_theme_constant_override("separation", 6)

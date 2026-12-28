@@ -339,7 +339,7 @@ func chat_send(text: String) -> void:
 		chat_add("luwa", "Learned and sealed locally. $LUWO — For Luna")
 		return
 	if skill == "stripe":
-		chat_add("luwa", "Stripe is TEST only in this build — NOT launch-ready for real money. Free rebuild push: open. Paid launch: locked until live Stripe. The Builder gate is in the Final Push tab.")
+		chat_add("luwa", "Checkout is live — Free hatches, Builder $49 once owns the file, Incubator Founder's Seat $199 once. The Builder gate is in the Final Push tab: alumuno.com/hatchit.html#builder")
 		return
 	if skill == "protect" or skill == "heal":
 		chat_add("luwa", "Protector is local only — the grade lives on your machine, not in a cloud. Open the Skills tab and hit Protector to read it live.")

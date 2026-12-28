@@ -16,10 +16,9 @@ const LINK_HOME := "https://alumuno.com"
 const LINK_HATCHIT := "https://alumuno.com/hatchit.html"
 const LINK_PLAN := "https://alumuno.com/business-plan.html"
 const LINK_NIGHT_MARKET := "https://muse.ai/s/night-market-table-qxj7dxjxmxexi5xaxq/dTEaUHcqHo2O44RBc6ENjGb4O5ZIdv42lawX0Yquj94"
-const LINK_TEST_BUILDER_USD := "https://buy.stripe.com/test_fZu4gs34x4yv0HvcCj3Je04"
 const EMAIL := "jax@alumuno.com"
 
-const STRIPE_LANE := "Stripe: TEST only — NOT launch-ready for real money. Free rebuild push: open. Paid launch: locked until live Stripe."
+const STRIPE_LANE := "Checkout is live — Builder $49 once, Incubator Founder's Seat $199 once, at alumuno.com/hatchit.html#builder. No subscription ever."
 const SIGNATURE := "JAXW01F — Jax Wolf"
 
 const PROPOSALS := [
