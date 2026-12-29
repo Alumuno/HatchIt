@@ -67,6 +67,9 @@ func build(parent: Control, w: Node) -> Control:
 	input.placeholder_text = "Say the idea, in plain words…"
 	input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	input.custom_minimum_size = Vector2(0, 34)
+	input.virtual_keyboard_enabled = true
+	input.focus_mode = Control.FOCUS_ALL
+	input.gui_input.connect(_on_input_gui_input)
 	row.add_child(input)
 	var send_btn := Coherent.B("Send")
 	send_btn.custom_minimum_size = Vector2(80, 34)
@@ -346,8 +349,19 @@ func chat_send(text: String) -> void:
 		return
 	_ask_luwa(text)
 
+func _on_input_gui_input(event: InputEvent) -> void:
+	# Synchronous in tap gesture: deferred focus will not raise mobile keyboard.
+	if event is InputEventMouseButton and event.pressed:
+		input.grab_focus()
+	elif event is InputEventScreenTouch and event.pressed:
+		input.grab_focus()
+
 func _ask_luwa(text: String) -> void:
 	if _luwa_waiting:
+		return
+	# Public web visitors have no localhost LUWA: proposal immediately, no 15s+15s wait.
+	if OS.has_feature("web"):
+		chat_reply(text)
 		return
 	_luwa_text = text
 	_luwa_tried_fallback = false

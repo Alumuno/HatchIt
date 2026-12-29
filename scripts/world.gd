@@ -245,6 +245,9 @@ func _build_ui() -> void:
 	name_edit = LineEdit.new()
 	name_edit.placeholder_text = "Name your app…"
 	name_edit.custom_minimum_size = Vector2(260, 40)
+	name_edit.virtual_keyboard_enabled = true
+	name_edit.focus_mode = Control.FOCUS_ALL
+	name_edit.gui_input.connect(_on_name_edit_gui_input)
 	row.add_child(name_edit)
 	var name_btn := Button.new()
 	name_btn.text = "Name the app"
@@ -269,6 +272,12 @@ func _build_ui() -> void:
 	add_child(shipit_window)
 	shipit_window.build(layer, self)
 
+
+func _on_name_edit_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		name_edit.grab_focus()
+	elif event is InputEventScreenTouch and event.pressed:
+		name_edit.grab_focus()
 
 func _build_command_center() -> void:
 	command_center = PanelContainer.new()
